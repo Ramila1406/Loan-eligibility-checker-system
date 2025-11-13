@@ -1,0 +1,66 @@
+class Applicant { 
+protected String name;
+ protected int age;
+ protected double monthlySalary;
+ protected int creditScore;
+ protected double requestedAmount; 
+public Applicant(String name, int age, double salary, int credit, 
+double amount) { 
+this.name = name; 
+this.age = age; 
+this.monthlySalary = salary; 
+this.creditScore = credit; 
+this.requestedAmount = amount; 
+}
+ public void displayInfo() { 
+System.out.println("Applicant Name: " + name);
+ System.out.println("Age: " + age);
+ System.out.println("Monthly Salary: ₹" + monthlySalary); 
+System.out.println("Credit Score: " + creditScore);
+ System.out.println("Requested Loan: ₹" + requestedAmount); 
+}
+ }
+ //Derived class implementing eligibility logic
+ classLoanEligibility extends Applicant { 
+public LoanEligibility(String name, int age, double salary, int 
+credit,double amount) { 
+super(name, age, salary, credit, amount); 
+}
+ public void checkEligibility() { 
+boolean eligible = true; 
+if(age < 21 | age > 60) 
+eligible = false; 
+else if (monthlySalary < 25000) 
+eligible = false; 
+else if (creditScore < 650) 
+eligible = false; 
+else if (requestedAmount > (monthlySalary * 20)) 
+eligible = false; 
+if(eligible) 
+System.out.println("
+ Loan.\n"); 
+else 
+System.out.println("
+ Loan.\n"); 
+} 
+}
+ " + name + " is Eligible for the 
+" + name + " is NOT Eligible for the 
+public class LoanEligibilityChecker { 
+public static void main(String[] args) { 
+System.out.println("Loan Eligibility Checker System");
+ System.out.println("--------------------------------"); 
+LoanEligibility a1 = new LoanEligibility("Arun Kumar", 28, 
+40000, 720, 500000); 
+LoanEligibility a2 = new LoanEligibility("Priya Devi", 22, 
+18000, 680, 300000); 
+LoanEligibility a3 = new LoanEligibility("Ravi Shankar", 35, 
+60000, 750, 1000000); 
+a1.displayInfo();
+ a1.checkEligibility(); 
+a2.displayInfo();
+ a2.checkEligibility(); 
+a3.displayInfo();
+ a3.checkEligibility(); 
+}
+ }
